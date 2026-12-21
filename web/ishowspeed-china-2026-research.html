@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69JSVGV3S7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-69JSVGV3S7');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zch9k1myou");
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>甲亢哥（IShowSpeed）2026 中国行 7 城直播数据实证研究 | Yap-driven</title>
+<meta name="description" content="基于 IShowSpeed 2026 年 12 月中国行 7 城 29.8 小时、5589.1 万播放、70.9 万点赞与 45.4 万条全程实时聊天数据，拆解各城回放热峰、高频热词、翻车槽点与数据局限性。">
+<meta name="keywords" content="IShowSpeed中国行,甲亢哥中国行2026,IShowSpeed数据复盘,甲亢哥杭州,甲亢哥上海,甲亢哥深圳,甲亢哥贵州高荡,YouTube直播数据分析,海外网红中国行">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://yap-driven.com/ishowspeed-china-2026-research.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260924yd">
+<link rel="icon" type="image/png" href="/favicon.png?v=20260924yd">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260924yd">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yap-driven">
+<meta property="og:title" content="甲亢哥（IShowSpeed）2026 中国行 7 城直播数据实证研究">
+<meta property="og:description" content="7 城 29.8 小时直播、5589.1 万播放、21 帧原生高清回放热峰与 45.4 万条实时聊天实测拆解，附完整方法论与数据局限性说明。">
+<meta property="og:url" content="https://yap-driven.com/ishowspeed-china-2026-research.html">
+<meta property="og:image" content="https://yap-driven.com/ishowspeed-china-2026/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="甲亢哥 2026 中国行 7 城直播数据实证研究">
+<meta name="twitter:description" content="5589.1 万播放、29.8 小时、21 帧原生高清热峰交互联系表与 7 城对比实证。">
+<meta name="twitter:image" content="https://yap-driven.com/ishowspeed-china-2026/assets/og-cover.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "甲亢哥（IShowSpeed）2026 中国行 7 城直播数据实证研究",
+      "description": "基于 2026 年 12 月 7 日至 18 日 7 场公开 YouTube 直播回放数据，对总播放、点赞率、单场回放热度曲线、实时聊天与高赞评论进行实证拆解。",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Organization", "name": "Yap-driven", "url": "https://yap-driven.com/" },
+      "publisher": { "@type": "Organization", "name": "Yap-driven", "url": "https://yap-driven.com/" },
+      "image": "https://yap-driven.com/ishowspeed-china-2026/assets/og-cover.jpg",
+      "mainEntityOfPage": "https://yap-driven.com/ishowspeed-china-2026-research.html"
+    },
+    {
+      "@type": "Dataset",
+      "name": "IShowSpeed 2026 China Tour 7-City Livestream Public Metrics",
+      "description": "Public YouTube replay metrics (views, likes, duration, native replay heatmaps for 6 cities, full live chat for Hangzhou/Guangzhou/Gaodang, and top ~400 comments per city) snapshotted on 2026-12-20.",
+      "temporalCoverage": "2026-12-07/2026-12-20",
+      "url": "https://github.com/Bruce-N-Meow/ishowspeed-china-2026-research",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这组 IShowSpeed 中国行数据的统计截止时间是什么时候？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全部 7 场直播的公开播放与点赞数据快照截至 2026 年 12 月 20 日。上海（12/07）与杭州（12/08）已发酵近两周，而重庆（12/16）与香港（12/18）仅播完 2 至 5 天，总播放量仍在自然增长中。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么香港站没有原生回放热度曲线？评论区热词 deleted/cut 是什么意思？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "核查香港站高赞评论发现，该场回放上线初期一度缺失约 60% 至 70% 的前半段内容，大批观众在评论区追问是否被删，随后完整 4.4 小时回放已恢复。截至 2026 年 12 月 21 日，YouTube 尚未为该场放出原生 Most Replayed 曲线，实时聊天回放也不可用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "贵州高荡 1 小时时均播放 284 万/时，说明短直播比长直播更好吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不能直接这么推论。高荡仅播 1.02 小时，总播放 290.9 万为 7 城最低，时均指标存在小分母放大效应。杭州（5.2 小时、1310.2 万播）与上海（5.67 小时、1155 万播）同样在长直播中维持高观看量，商业化仍需结合总观看时长与并发曲线评估。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --ground: #F5F6FA;
+  --surface: #FFFFFF;
+  --band: #4A5492;
+  --band-deep: #374077;
+  --ink: #111524;
+  --ink-soft: #4F566B;
+  --accent: #D9FD51;
+  --curve: #E32946;
+  --line: rgba(17, 21, 36, 0.12);
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-lead: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+  --step-head: clamp(1.85rem, 1.35rem + 2.2vw, 3.2rem);
+  --step-hero: clamp(2.4rem, 1.6rem + 4.2vw, 4.75rem);
+  --pad-x: clamp(18px, 3vw, 44px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Hanken Grotesk', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: var(--step-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 var(--pad-x); }
+
+/* Top minimal nav */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px var(--pad-x); max-width: 1360px; margin: 0 auto;
+  font-size: var(--step-small); color: var(--ink-soft);
+}
+.topbar .brand { font-weight: 700; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+.topbar nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar nav a:hover { color: var(--band); }
+
+/* Hero: Contact sheet opens on the first screen */
+.hero { padding: 28px 0 44px; }
+.hero-meta {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  font-size: var(--step-small); color: var(--ink-soft); margin-bottom: 24px;
+}
+.hero-meta strong { display: block; color: var(--ink); font-weight: 500; }
+.hero h1 {
+  font-size: var(--step-hero); font-weight: 500; line-height: 1.02;
+  letter-spacing: -0.04em; max-width: 18ch; margin-bottom: 20px;
+}
+.hero-sub-row {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  flex-wrap: wrap; margin-bottom: 28px;
+}
+.hero-lead { font-size: var(--step-lead); color: var(--ink-soft); max-width: 58ch; line-height: 1.45; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--band); color: var(--accent); font-weight: 700;
+  font-size: var(--step-small); padding: 12px 22px; border-radius: 6px;
+  transition: transform .18s ease, background .18s ease;
+}
+.cta-btn:hover { background: var(--band-deep); transform: translateY(-1px); }
+
+/* 7-cover immediate contact strip in hero with shutter reveal */
+.cover-strip {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px;
+}
+.cover-tile { overflow: hidden; }
+.cover-tile img {
+  width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 4px;
+  clip-path: inset(0 0 0 0);
+  animation: shutter 1s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes shutter {
+  from { clip-path: inset(0 0 100% 0); transform: scale(1.08); }
+  to { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+.cover-tile figcaption {
+  font-size: 13px; color: var(--ink-soft); margin-top: 6px;
+}
+
+/* Section 1: Quiet figure lines */
+.stats-band { background: var(--band); color: #FFFFFF; padding: 56px 0; }
+.stats-band h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; margin-bottom: 32px; max-width: 24ch; line-height: 1.12; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.stat-item .val { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.3rem); font-weight: 500; color: var(--accent); line-height: 1.05; letter-spacing: -0.03em; }
+.stat-item .lbl { font-size: var(--step-small); color: rgba(255,255,255,.82); margin-top: 8px; }
+
+/* Section 2: Interactive Contact Sheet & Waveform Inspector */
+.sheet-sec { padding: 72px 0; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+.sec-head h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+.sec-head p { font-size: var(--step-small); color: var(--ink-soft); max-width: 50ch; }
+
+.city-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.city-tab {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 6px; padding: 8px 15px; font-size: var(--step-small); font-weight: 500;
+  cursor: pointer; transition: background .15s ease, color .15s ease;
+}
+.city-tab.active { background: var(--band); color: var(--accent); border-color: var(--band); }
+
+/* Lifted Inspector Stage */
+.inspector {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 20px; margin-bottom: 20px; align-items: start;
+}
+.insp-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 4px; background: #141824; }
+.insp-wave { margin-top: 12px; }
+.insp-wave-lbl { font-size: 13px; color: var(--ink-soft); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.insp-info h3 { font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.8rem); font-weight: 500; line-height: 1.25; margin-bottom: 10px; }
+.insp-meta { font-size: var(--step-small); color: var(--band); font-weight: 700; margin-bottom: 8px; }
+.insp-desc { color: var(--ink-soft); margin-bottom: 14px; }
+.insp-quotes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.iq { background: var(--ground); padding: 9px 12px; border-radius: 4px; font-size: var(--step-small); }
+.iq b { display: block; color: var(--ink); font-weight: 500; }
+.iq span { color: var(--ink-soft); }
+.yt-jump {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--ink); color: #FFFFFF; font-size: var(--step-small); font-weight: 500;
+  padding: 9px 16px; border-radius: 6px;
+}
+.yt-jump:hover { background: var(--band); color: var(--accent); }
+
+/* Dense Contact Sheet Grid */
+.cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+.cs-tile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+  overflow: hidden; cursor: pointer; transition: border-color .15s ease, transform .15s ease;
+  text-align: left; padding: 0;
+}
+.cs-tile:hover { transform: translateY(-2px); border-color: var(--band); }
+.cs-tile.active { border: 2px solid var(--band); }
+.cs-tile img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.cs-tile .ct-meta { padding: 8px 10px; font-size: 13px; line-height: 1.35; }
+.cs-tile .ct-city { color: var(--band); font-weight: 700; margin-right: 4px; }
+.cs-tile .ct-tit { color: var(--ink); display: block; margin-top: 2px; }
+
+/* Section 3: Data Table & 3 Findings */
+.table-sec { padding: 72px 0; background: var(--surface); }
+.table-wrap { overflow-x: auto; margin-top: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: var(--step-small); min-width: 780px; }
+th, td { text-align: left; padding: 13px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 500; color: var(--ink-soft); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.kw-cell { color: var(--ink-soft); max-width: 260px; }
+
+.findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.finding h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; line-height: 1.35; }
+.finding p { font-size: var(--step-small); color: var(--ink-soft); line-height: 1.65; }
+
+/* Section 4: Recommendations (Two-ended rows, narrow column) */
+.advice-sec { padding: 72px 0; }
+.advice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; }
+.advice-col h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 18px; color: var(--band); }
+.adv-row { padding: 16px 0; border-top: 1px solid var(--line); }
+.adv-row strong { display: block; font-size: var(--step-body); margin-bottom: 6px; }
+.adv-row p { font-size: var(--step-small); color: var(--ink-soft); line-height: 1.65; }
+
+/* Section 5: Limitations & FAQ */
+.faq-sec { padding: 72px 0; background: var(--surface); }
+.faq-list { max-width: 760px; margin-top: 28px; display: flex; flex-direction: column; gap: 28px; }
+.faq-item h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.faq-item p { color: var(--ink-soft); line-height: 1.7; }
+
+/* Footer: A single quiet line */
+footer { padding: 56px 0 32px; font-size: var(--step-small); color: var(--ink-soft); }
+.foot-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.foot-links { display: flex; gap: 20px; flex-wrap: wrap; color: var(--ink); }
+.foot-links a:hover { color: var(--band); }
+
+@media (max-width: 960px) {
+  .hero-meta, .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cover-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .inspector, .findings, .advice-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cover-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="/" class="brand">Yap-driven</a>
+  <nav aria-label="Primary">
+    <a href="#contact-sheet">交互联系表</a>
+    <a href="#city-table">7 城数据</a>
+    <a href="#recommendations">复盘建议</a>
+    <a href="#limitations">数据局限</a>
+    <a href="https://github.com/Bruce-N-Meow/ishowspeed-china-2026-research" target="_blank" rel="noopener">GitHub 数据仓库</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-meta">
+        <div><strong>研究对象</strong>IShowSpeed 2026 中国行 7 城直播</div>
+        <div><strong>统计区间</strong>2026-12-07 至 2026-12-20 快照</div>
+        <div><strong>原始样本</strong>29.8 小时 · 45.4 万条全程聊天</div>
+        <div><strong>开源归档</strong><a href="https://github.com/Bruce-N-Meow/ishowspeed-china-2026-research" target="_blank" rel="noopener" style="text-decoration:underline">GitHub 可复现脚本与底表</a></div>
+      </div>
+      <h1>甲亢哥中国行 7 城直播数据实证</h1>
+      <div class="hero-sub-row">
+        <p class="hero-lead">从 5589.1 万次公开回放、6 城原生重播热度曲线与 45.4 万条实时聊天里，定位观众真正反复回看的 21 个高光与争议瞬间。</p>
+        <a href="#contact-sheet" class="cta-btn">打开 21 帧交互联系表</a>
+      </div>
+      <div class="cover-strip">
+        <figure class="cover-tile"><img src="ishowspeed-china-2026/assets/cov_shanghai.jpg" alt="IShowSpeed 2026 上海站直播封面" loading="eager"><figcaption>上海</figcaption></figure>
+<figure class="cover-tile"><img src="ishowspeed-china-2026/assets/cov_hangzhou.jpg" alt="IShowSpeed 2026 杭州站直播封面" loading="eager"><figcaption>杭州</figcaption></figure>
+<figure class="cover-tile"><img src="ishowspeed-china-2026/assets/cov_shenzhen.jpg" alt="IShowSpeed 2026 深圳站直播封面" loading="eager"><figcaption>深圳</figcaption></figure>
+<figure class="cover-tile"><img src="ishowspeed-china-2026/assets/cov_guangzhou.jpg" alt="IShowSpeed 2026 广州站直播封面" loading="eager"><figcaption>广州</figcaption></figure>
+<figure class="cover-tile"><img src="ishowspeed-china-2026/assets/cov_gaodang.jpg" alt="IShowSpeed 2026 贵州高荡古寨站直播封面" loading="eager"><figcaption>贵州高荡古寨</figcaption></figure>
+<figure class="cover-tile"><img src="ishowspeed-china-2026/assets/cov_chongqing.jpg" alt="IShowSpeed 2026 重庆站直播封面" loading="eager"><figcaption>重庆</figcaption></figure>
+<figure class="cover-tile"><img src="ishowspeed-china-2026/assets/cov_hongkong.jpg" alt="IShowSpeed 2026 香港站直播封面" loading="eager"><figcaption>香港</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-band" aria-label="核心公开指标">
+    <div class="wrap">
+      <h2>七场公开回放的总盘面，截至 2026 年 12 月 20 日</h2>
+      <div class="stat-grid">
+        <div class="stat-item"><div class="val">5589.1万</div><div class="lbl">7 场累计公开播放</div></div>
+        <div class="stat-item"><div class="val">29.8小时</div><div class="lbl">7 城直播总时长</div></div>
+        <div class="stat-item"><div class="val">70.9万</div><div class="lbl">7 场累计公开点赞</div></div>
+        <div class="stat-item"><div class="val">1.27%</div><div class="lbl">7 场整体点赞率</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-sec" id="contact-sheet">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>21 帧回放联系表与波形检视器</h2>
+        <p>按城市筛选或点击任意高清原片帧，查看它落在单场回放曲线上的具体位置、对应实时聊天原声与 YouTube 精确空降链接。</p>
+      </div>
+
+      <div class="city-tabs" id="cityTabs" role="tablist"></div>
+
+      <div class="inspector" id="inspector" aria-live="polite">
+        <div>
+          <img class="insp-img" id="inspImg" src="ishowspeed-china-2026/assets/guangzhou_12480.jpg" alt="选中的直播高光画面">
+          <div class="insp-wave" id="inspWave"></div>
+        </div>
+        <div class="insp-info">
+          <div class="insp-meta" id="inspMeta"></div>
+          <h3 id="inspTitle"></h3>
+          <p class="insp-desc" id="inspDesc"></p>
+          <div class="insp-quotes" id="inspQuotes"></div>
+          <a class="yt-jump" id="inspYt" href="#" target="_blank" rel="noopener">跳转 YouTube 对应时间点</a>
+        </div>
+      </div>
+
+      <div class="cs-grid" id="csGrid"></div>
+    </div>
+  </section>
+
+  <section class="table-sec" id="city-table">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>7 城公开数据总表与清洗后高频热词</h2>
+        <p>热词已剔除各城自指地名与英文虚词，并合并了复数及固定词组。聊天室与评论区来源分开标注，不混算。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>城市</th>
+              <th class="num">总播放</th>
+              <th class="num">直播时长</th>
+              <th class="num">时均播放</th>
+              <th class="num">总点赞</th>
+              <th class="num">点赞率</th>
+              <th>互动数据口径</th>
+              <th>清洗后 Top 5 热词</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+      <td><strong>杭州</strong></td>
+      <td class="num">1310.2 万</td>
+      <td class="num">5.20 小时</td>
+      <td class="num">252 万/时</td>
+      <td class="num">15.3 万</td>
+      <td class="num">1.17%</td>
+      <td>264,201 条（全程）</td>
+      <td class="kw-cell">pikachu / kiss / indonesia / wedding / robot</td>
+    </tr>
+<tr>
+      <td><strong>上海</strong></td>
+      <td class="num">1155.0 万</td>
+      <td class="num">5.67 小时</td>
+      <td class="num">204 万/时</td>
+      <td class="num">17.9 万</td>
+      <td class="num">1.55%</td>
+      <td>无回放（取高赞前~400评）</td>
+      <td class="kw-cell">mandarin / indonesia / uncle / balun / fluent</td>
+    </tr>
+<tr>
+      <td><strong>深圳</strong></td>
+      <td class="num">842.7 万</td>
+      <td class="num">3.38 小时</td>
+      <td class="num">250 万/时</td>
+      <td class="num">10.6 万</td>
+      <td class="num">1.25%</td>
+      <td>无回放（取高赞前~400评）</td>
+      <td class="kw-cell">robot / tech / future / US/USA / mandarin</td>
+    </tr>
+<tr>
+      <td><strong>广州</strong></td>
+      <td class="num">826.0 万</td>
+      <td class="num">4.07 小时</td>
+      <td class="num">203 万/时</td>
+      <td class="num">8.2 万</td>
+      <td class="num">0.99%</td>
+      <td>153,861 条（全程）</td>
+      <td class="kw-cell">jamal / indonesia / rudy / messi / kfc</td>
+    </tr>
+<tr>
+      <td><strong>重庆</strong></td>
+      <td class="num">648.9 万</td>
+      <td class="num">6.02 小时</td>
+      <td class="num">108 万/时</td>
+      <td class="num">8.4 万</td>
+      <td class="num">1.29%</td>
+      <td>无回放（取高赞前~400评）</td>
+      <td class="kw-cell">lucy / jamal / slipz / cyberpunk / dance</td>
+    </tr>
+<tr>
+      <td><strong>香港</strong></td>
+      <td class="num">515.4 万</td>
+      <td class="num">4.43 小时</td>
+      <td class="num">116 万/时</td>
+      <td class="num">6.4 万</td>
+      <td class="num">1.23%</td>
+      <td>39,532 条（前79分）</td>
+      <td class="kw-cell">jamal / macau / rudy / cantonese / subscribers</td>
+    </tr>
+<tr>
+      <td><strong>贵州高荡古寨</strong></td>
+      <td class="num">290.9 万</td>
+      <td class="num">1.02 小时</td>
+      <td class="num">284 万/时</td>
+      <td class="num">4.2 万</td>
+      <td class="num">1.43%</td>
+      <td>36,286 条（全程）</td>
+      <td class="kw-cell">jamal / wedding / kiss / village / basketball</td>
+    </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="findings">
+        <article class="finding">
+          <h3>三个榜单的第一名各不相同</h3>
+          <p>杭州拿到总播放第一（1310.2 万），上海拿到点赞率第一（1.55%），仅播 1.02 小时的贵州高荡拿到时均播放第一（284 万/时）。单一指标无法概括一场直播的成败。</p>
+        </article>
+        <article class="finding">
+          <h3>头部三城占去近六成总播放</h3>
+          <p>杭州、上海、深圳三场合计贡献 7 城总播放的 59.2%。不过重庆（12/16）与香港（12/18）距抓取快照仅 2 至 5 天，总播放仍在自然涨播期，早期与晚期场次存在明显时间差。</p>
+        </article>
+        <article class="finding">
+          <h3>高流量场次普遍稀释点赞率</h3>
+          <p>总播最高的杭州点赞率为 1.17%，低于上海的 1.55% 与贵州高荡的 1.43%；广州则以 0.99% 垫底。围观人数越多，路人占比越高，单位播放的点赞意愿随之被摊薄。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="advice-sec" id="recommendations">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>写给制作团队与本地合作方的复盘建议</h2>
+        <p>基于 21 帧高光与吐槽实证，区分流量效率与商业现实，给出可直接落地的操作边界。</p>
+      </div>
+      <div class="advice-grid">
+        <div class="advice-col">
+          <h3>给甲亢哥（IShowSpeed）及制作团队</h3>
+          <div class="adv-row">
+            <strong>保留长直播体量，改做章节化密度管理</strong>
+            <p>高荡 1 小时的高时均不能直接推出“短播更优”，因为杭州（5.2 小时）和上海（5.7 小时）同样撑住了高观看量，且长直播决定总观看时长与切片素材池。更稳的做法是把长播拆成 3 至 4 个 90 到 120 分钟的强任务章节，在低谷段用备用互动顶上。</p>
+          </div>
+          <div class="adv-row">
+            <strong>把商业合作产品化，守住临场否决权</strong>
+            <p>杭州两处集中被刷 SKIP 与 pranked 的片段（夜游硬推新歌、多米诺魔术穿帮），共同点是强行打断节奏的预设环节。合同应只设安全与品牌红线，合作环节只收有明确规则、允许失败和吐槽的真实挑战。</p>
+          </div>
+          <div class="adv-row">
+            <strong>把版权与隐私合规前置到开机前</strong>
+            <p>香港站回放上线初期一度缺失 60% 至 70% 内容，虽然后续恢复了完整视频，但原生回放曲线与实时聊天回放仍未同步恢复。提前清音乐版权、配合短延迟与本地双录备份，能减少事后被动处理带来的长尾损失。</p>
+          </div>
+        </div>
+        <div class="advice-col">
+          <h3>给中国城市文旅、品牌与本地接待方</h3>
+          <div class="adv-row">
+            <strong>交付“可输赢的场景包”，别交领导接待流程</strong>
+            <p>海外观众在深圳刷屏 robot、tech、future，在杭州认出 HTX Studio，因为机器人赛跑和喊饿垃圾桶都是可玩、可验证的真实互动。把合作验收从“口播了几分钟”改成“切片播放、完播率与搜索增量”，双方才不会互相折磨。</p>
+          </div>
+          <div class="adv-row">
+            <strong>把看点留在“可控的狼狈”，兜死人身安全底线</strong>
+            <p>大妈不运球篮球、写字翻车、街头漂移卡壳属于丢面子不丢安全的喜剧失控；石阶抬轿负重打滑则存在滚落受伤风险。真要做高张力民俗体验，应通过轻量化道具、平地短距离与专人托底留住节目效果，不拿安全赌运气。</p>
+          </div>
+          <div class="adv-row">
+            <strong>把东南亚热词当作二创测试信号，先验再投</strong>
+            <p>上海、杭州、广州三城高频出现 indonesia，说明东南亚粉丝讨论活跃，但聊天词频不等于后台真实地理观看占比。建议先用英文加印尼语字幕做小批量切片测试，验证点击与留存后再决定是否追加投放。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-sec" id="limitations">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>方法论与数据局限性（必读）</h2>
+        <p>所有数字来自 2026-12-20 公开快照与本地落盘原始文件，以下边界直接影响结论解读范围。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>为什么不能直接拿总播放量给 7 座城市排座次？</h3>
+          <p>本次抓取快照截至 2026 年 12 月 20 日。最早播出的上海（12/07）和杭州（12/08）已有约两周长尾发酵，而重庆（12/16）和香港（12/18）仅播完 2 至 5 天，存在明显的右删失时间差，后两场的总播放后续仍会继续上涨。</p>
+        </div>
+        <div class="faq-item">
+          <h3>公开播放量能代表真实观看时长或商业收入吗？</h3>
+          <p>不能。外部抓取拿不到 YouTube 后台的并发峰值（CCV）、平均观看时长、独立观众数与地区 RPM。用总播放除以时长得到的“时均播放”只是粗略代理指标，1.02 小时短播的高荡天然更容易得到高比值。</p>
+        </div>
+        <div class="faq-item">
+          <h3>为什么只有 3 城是直播聊天室，另外 4 城是视频评论区？</h3>
+          <p>YouTube 仅对杭州（264,201 条）、广州（153,861 条）与贵州高荡（36,286 条）提供了 100% 完整的 Live Chat 回放轨道。上海、深圳、重庆无此轨道，香港仅保留了早期抓到的前 79 分钟（39,532 条），因此这 4 城的热词取自视频下方按点赞排序的前 394 至 400 条高赞评论（约占各场总评论的 11% 至 33%），代表头部舆论而非全量评论词频。</p>
+        </div>
+        <div class="faq-item">
+          <h3>为什么香港站没有原生回放热度曲线？</h3>
+          <p>核查香港站高赞评论区发现，该场直播结束后回放一度缺失约 60% 至 70% 的前半段内容，大批观众在评论区追问是否被删（最高赞 430 赞评论随后补充 Edit: now it is fixed，证实完整 4.4 小时视频已恢复）。截至 12 月 21 日实测，YouTube 仍未放出该场的原生 Most Replayed 曲线。</p>
+        </div>
+        <div class="faq-item">
+          <h3>为什么本页不拿回放热度数值直接跨城排名题材？</h3>
+          <p>YouTube 原生回放热度在每条视频内部独立按 0 至 1 归一化，只说明“同一场直播里哪几分钟相对最常被回看”。不同城市视频长度与基线不同，跨城直接取均值会失真，因此本页只做单场内峰值定位，不做跨城热度均值排行。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>Yap-driven 公开研究归档 · 数据快照 2026-12-20 · 基于实抓公开回放，无虚构样本</div>
+    <div class="foot-links">
+      <a href="/">返回 Yap-driven 首页</a>
+      <a href="/sitemap.html">站点地图</a>
+      <a href="https://github.com/Bruce-N-Meow/ishowspeed-china-2026-research" target="_blank" rel="noopener">GitHub 开源数据与脚本</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const FRAMES_DATA = [{"id":"shanghai_1260","slug":"shanghai","city":"上海","sec":1260,"title":"街头黄扇共舞开场","desc":"直播开场不久，Speed 与街头扇子舞表演者互动共舞，成为上海站回放最高点。","src":"视频评论区","img":"ishowspeed-china-2026/assets/shanghai_1260.jpg","yt":"https://www.youtube.com/watch?v=FWJVFJXMqPU&t=1260s","hm":1.0,"quotes":[]},{"id":"shanghai_12660","slug":"shanghai","city":"上海","sec":12660,"title":"露台挑战飞跃6个人","desc":"露台现场 6 名小伙弯腰排成一列，周围观众起哄加油，他准备挑战一次跃过 6 人。","src":"视频评论区","img":"ishowspeed-china-2026/assets/shanghai_12660.jpg","yt":"https://www.youtube.com/watch?v=FWJVFJXMqPU&t=12660s","hm":0.862,"quotes":[]},{"id":"hangzhou_4140","slug":"hangzhou","city":"杭州","sec":4140,"title":"街头偶遇皮卡丘女孩","desc":"杭州街头偶遇戴皮卡丘帽子的女生，两人互动并被夸中文进步明显，皮卡丘随后成为杭州聊天室第一热词。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/hangzhou_4140.jpg","yt":"https://www.youtube.com/watch?v=DsT5ukdmwcs&t=4140s","hm":0.846,"quotes":[]},{"id":"hangzhou_6180","slug":"hangzhou","city":"杭州","sec":6180,"title":"皮卡丘女孩走散，聊天室急疯","desc":"Speed 离开现场时没带上刚认识的皮卡丘女孩，人潮涌动中聊天室刷屏喊他把人找回来。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/hangzhou_6180.jpg","yt":"https://www.youtube.com/watch?v=DsT5ukdmwcs&t=6180s","hm":0.5,"quotes":[{"en":"BRING PIKACHU GIRL","zh":"把皮卡丘女孩带回来"},{"en":"UNC KIDNAPED PIKACHU","zh":"大叔把皮卡丘拐跑了"},{"en":"you lost pikachu brooo","zh":"兄弟你把皮卡丘弄丢了"}]},{"id":"hangzhou_6600","slug":"hangzhou","city":"杭州","sec":6600,"title":"垃圾桶机器人喊“我饿了”","desc":"DIY 博主端出会走动、会喊“我饿了”的垃圾桶机器人，海外观众一眼认出何同学工作室。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/hangzhou_6600.jpg","yt":"https://www.youtube.com/watch?v=DsT5ukdmwcs&t=6600s","hm":0.605,"quotes":[{"en":"YOOO ITS HTX STUDIOOO","zh":"哟，是何同学工作室"},{"en":"its hungry, and it needs garbage","zh":"它饿了，得喂它垃圾"},{"en":"w** is bro doing","zh":"这哥们到底在搞啥"}]},{"id":"hangzhou_6900","slug":"hangzhou","city":"杭州","sec":6900,"title":"多米诺魔术当场被识破","desc":"多米诺骨牌魔术环节出现穿帮，骨牌站着不动，观众很快发现底座机关并刷屏吐槽。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/hangzhou_6900.jpg","yt":"https://www.youtube.com/watch?v=DsT5ukdmwcs&t=6900s","hm":0.5,"quotes":[{"en":"bro speed u got pranked","zh":"兄弟，你被整蛊了"},{"en":"look at the bottom of the dominoes LOOOL","zh":"看骨牌底下，笑死"},{"en":"SKIP","zh":"跳过"}]},{"id":"hangzhou_17160","slug":"hangzhou","city":"杭州","sec":17160,"title":"中式大婚红袍仪式","desc":"Speed 换上大红中式喜服体验传统婚俗仪式，现场起哄不断，聊天室密集刷屏围观。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/hangzhou_17160.jpg","yt":"https://www.youtube.com/watch?v=DsT5ukdmwcs&t=17160s","hm":0.652,"quotes":[]},{"id":"hangzhou_18360","slug":"hangzhou","city":"杭州","sec":18360,"title":"现场硬推新歌，观众刷跳过","desc":"夜游环节一位歌手现场推介新歌，打断原本节奏，直播聊天室集中刷屏要求跳过。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/hangzhou_18360.jpg","yt":"https://www.youtube.com/watch?v=DsT5ukdmwcs&t=18360s","hm":0.844,"quotes":[{"en":"skip pls","zh":"求跳过"},{"en":"BRUHH SKIPPP","zh":"兄弟快进啊"},{"en":"not a great timing","zh":"这时机不太对吧"}]},{"id":"shenzhen_2100","slug":"shenzhen","city":"深圳","sec":2100,"title":"和人形机器人比跳高","desc":"深圳科技馆内，Speed 在弹跳测试墙前与人形机器人互动起跳并模仿标志性庆祝动作。","src":"视频评论区","img":"ishowspeed-china-2026/assets/shenzhen_2100.jpg","yt":"https://www.youtube.com/watch?v=iqaqNA77Vj0&t=2100s","hm":0.852,"quotes":[]},{"id":"shenzhen_5400","slug":"shenzhen","city":"深圳","sec":5400,"title":"户外赛道和机器人赛跑","desc":"户外短跑赛道上与人形机器人同场竞速，成为深圳站除跳高外回放最集中的科技片段。","src":"视频评论区","img":"ishowspeed-china-2026/assets/shenzhen_5400.jpg","yt":"https://www.youtube.com/watch?v=iqaqNA77Vj0&t=5400s","hm":0.834,"quotes":[]},{"id":"guangzhou_3000","slug":"guangzhou","city":"广州","sec":3000,"title":"街头被递烟，当场拒绝","desc":"广州街头互动时有人向 Speed 递烟，他当场摆手拒绝，聊天室一致给递烟者差评。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/guangzhou_3000.jpg","yt":"https://www.youtube.com/watch?v=MAkZ9PbEpWI&t=3000s","hm":0.434,"quotes":[{"en":"no smoke","zh":"不抽烟"},{"en":"L smoker","zh":"给递烟的差评"},{"en":"they really tried to get my mans to smoke","zh":"真使劲想让我兄弟抽上一口"}]},{"id":"guangzhou_6360","slug":"guangzhou","city":"广州","sec":6360,"title":"街头画师两分钟速写Speed","desc":"广州街头画师两分钟完成肖像速写，直播间观众的态度从怀疑乱涂直接反转到狂夸。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/guangzhou_6360.jpg","yt":"https://www.youtube.com/watch?v=MAkZ9PbEpWI&t=6360s","hm":0.459,"quotes":[{"en":"i thought it was a scribble","zh":"我还以为他在乱涂"},{"en":"w art actually nvm","zh":"等等这画居然还行，收回刚才的话"},{"en":"16中美术老师","zh":"观众调侃：十六中美术老师"}]},{"id":"guangzhou_7380","slug":"guangzhou","city":"广州","sec":7380,"title":"开车半天在KFC见兄弟","desc":"长途赶路后在广州肯德基与穿着红围裙的好友碰面，拿下广州站单场最高回放峰。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/guangzhou_7380.jpg","yt":"https://www.youtube.com/watch?v=MAkZ9PbEpWI&t=7380s","hm":1.0,"quotes":[]},{"id":"guangzhou_12480","slug":"guangzhou","city":"广州","sec":12480,"title":"迷你跑车漂移撞后视镜","desc":"赛道上开着粉红迷你跑车连续漂移转圈，不慎撞坏后视镜，实时聊天瞬间炸锅。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/guangzhou_12480.jpg","yt":"https://www.youtube.com/watch?v=MAkZ9PbEpWI&t=12480s","hm":0.966,"quotes":[{"en":"he brokle the mirror","zh":"他把后视镜撞坏了"}]},{"id":"guangzhou_12660","slug":"guangzhou","city":"广州","sec":12660,"title":"老板免费送Speed一辆迷你跑车","desc":"试驾完爱不释手，车行老板当场表示免费送他一辆，观众一边夸格局一边替老板心疼。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/guangzhou_12660.jpg","yt":"https://www.youtube.com/watch?v=MAkZ9PbEpWI&t=12660s","hm":0.343,"quotes":[{"en":"W owner with respect","zh":"尊敬这位老板，格局拉满"},{"en":"owner crying inside","zh":"老板表面笑嘻嘻，心里在滴血"},{"en":"i wanna buy it too","zh":"我也想买一辆"}]},{"id":"gaodang_1080","slug":"gaodang","city":"贵州高荡古寨","sec":1080,"title":"石阶抬轿负重险些滑落","desc":"布依古寨石阶抬轿环节负重偏重，竹竿出现打滑惊险一刻，中外观众齐刷小心摔倒。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/gaodang_1080.jpg","yt":"https://www.youtube.com/watch?v=lKowgSsx8PY&t=1080s","hm":0.289,"quotes":[{"en":"不能用道具吗？放那么重的东西让他抗","zh":"中文观众吐槽太重"},{"en":"mau jatuh wok","zh":"印尼语：差点摔了"},{"en":"Fellll","zh":"摔了"}]},{"id":"gaodang_1500","slug":"gaodang","city":"贵州高荡古寨","sec":1500,"title":"新娘未进门聊天刷亲一个","desc":"古寨传统迎亲门前，Speed 体验当地婚俗环节，聊天室密集刷屏起哄。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/gaodang_1500.jpg","yt":"https://www.youtube.com/watch?v=lKowgSsx8PY&t=1500s","hm":0.426,"quotes":[]},{"id":"gaodang_3180","slug":"gaodang","city":"贵州高荡古寨","sec":3180,"title":"古寨大妈篮球不运球","desc":"夜场村级球赛打到 24 平，布依族阿姨抱着球直接跑不运球，直播间笑声刷屏。","src":"直播聊天室","img":"ishowspeed-china-2026/assets/gaodang_3180.jpg","yt":"https://www.youtube.com/watch?v=lKowgSsx8PY&t=3180s","hm":0.386,"quotes":[{"en":"no rule","zh":"根本没规则"},{"en":"这么玩太简单了","zh":"中文观众调侃玩法"}]},{"id":"chongqing_13860","slug":"chongqing","city":"重庆","sec":13860,"title":"Jamal 霓虹街头斗舞","desc":"重庆夜色街头，Jamal 现场斗舞引爆围观人群，拿下重庆站 6 小时直播最高回放峰。","src":"视频评论区","img":"ishowspeed-china-2026/assets/chongqing_13860.jpg","yt":"https://www.youtube.com/watch?v=xTBW50s9SxM&t=13860s","hm":1.0,"quotes":[]},{"id":"chongqing_19740","slug":"chongqing","city":"重庆","sec":19740,"title":"车内对视一秒笑不停","desc":"车内转场途中 Speed 与同行 Coser 对视一秒双双笑到捂脸，成为重庆站第二高回放峰。","src":"视频评论区","img":"ishowspeed-china-2026/assets/chongqing_19740.jpg","yt":"https://www.youtube.com/watch?v=xTBW50s9SxM&t=19740s","hm":0.931,"quotes":[]},{"id":"hongkong_2340","slug":"hongkong","city":"香港","sec":2340,"title":"维港帆船与无人机打赌10秒","desc":"维港帆船上 Speed 对无人机放话 10 秒内飞不到船头就回舱；注：香港站无原生热力图，仅据前 79 分钟实时聊天标注。","src":"前79分聊天估算","img":"ishowspeed-china-2026/assets/hongkong_2340.jpg","yt":"https://www.youtube.com/watch?v=LZEDt3dFEs8&t=2340s","hm":0.875,"quotes":[]}];
+const WAVE_DATA = {"shanghai":{"min_s":300,"max_s":20040,"max_v":1.0,"pts":[[0.0,0.239],[0.0182,0.499],[0.0213,0.499],[0.0334,0.382],[0.0486,1.0],[0.0547,0.888],[0.0669,0.36],[0.076,0.286],[0.0881,0.341],[0.1064,0.337],[0.1185,0.537],[0.1216,0.561],[0.1398,0.689],[0.1429,0.689],[0.155,0.441],[0.1641,0.436],[0.1763,0.28],[0.1884,0.262],[0.2036,0.47],[0.2128,0.477],[0.2249,0.532],[0.234,0.38],[0.2523,0.275],[0.2553,0.312],[0.2736,0.197],[0.2857,0.356],[0.2888,0.356],[0.3009,0.192],[0.31,0.099],[0.3283,0.308],[0.3374,0.398],[0.3435,0.393],[0.3647,0.383],[0.3678,0.529],[0.3799,0.6],[0.3891,0.474],[0.4012,0.245],[0.4103,0.236],[0.4316,0.39],[0.4347,0.39],[0.4438,0.29],[0.462,0.589],[0.4681,0.511],[0.4833,0.276],[0.4924,0.424],[0.4985,0.414],[0.5137,0.284],[0.5228,0.128],[0.535,0.173],[0.5441,0.049],[0.5623,0.166],[0.5745,0.463],[0.5866,0.508],[0.5897,0.508],[0.6049,0.215],[0.617,0.767],[0.6261,0.862],[0.6322,0.862],[0.6444,0.308],[0.6565,0.24],[0.6748,0.386],[0.6778,0.439],[0.69,0.421],[0.7082,0.169],[0.7204,0.188],[0.7234,0.188],[0.7416,0.648],[0.7447,0.648],[0.7568,0.191],[0.772,0.138],[0.7781,0.128],[0.7903,0.012],[0.8085,0.159],[0.8207,0.343],[0.8298,0.448],[0.8328,0.596],[0.845,0.41],[0.8571,0.141],[0.8663,0.118],[0.8784,0.08],[0.8967,0.58],[0.8997,0.58],[0.9149,0.419],[0.924,0.272],[0.9362,0.22],[0.9453,0.115],[0.9574,0.03],[0.9757,0.121],[0.9878,0.307],[1.0,0.936]]},"hangzhou":{"min_s":300,"max_s":18420,"max_v":0.848,"pts":[[0.0,0.35],[0.0166,0.242],[0.0265,0.251],[0.0331,0.21],[0.0464,0.201],[0.053,0.192],[0.0662,0.169],[0.0762,0.152],[0.096,0.225],[0.0993,0.238],[0.1093,0.177],[0.1291,0.083],[0.1325,0.083],[0.149,0.193],[0.1623,0.215],[0.1656,0.215],[0.1755,0.142],[0.1921,1.0],[0.1987,0.841],[0.2119,0.997],[0.2219,0.316],[0.2417,0.332],[0.245,0.335],[0.255,0.325],[0.2649,0.171],[0.2781,0.094],[0.2947,0.342],[0.298,0.342],[0.3146,0.185],[0.3245,0.589],[0.3311,0.589],[0.3477,0.713],[0.3543,0.678],[0.3675,0.525],[0.3841,0.321],[0.3974,0.653],[0.4007,0.653],[0.4106,0.234],[0.4305,0.163],[0.4338,0.163],[0.4437,0.076],[0.4603,0.222],[0.4702,0.48],[0.4768,0.438],[0.4901,0.117],[0.5,0.058],[0.5199,0.102],[0.5298,0.246],[0.5397,0.4],[0.543,0.495],[0.5629,0.14],[0.5728,0.179],[0.5861,0.533],[0.5894,0.533],[0.5993,0.309],[0.6126,0.238],[0.6258,0.33],[0.6358,0.344],[0.6457,0.303],[0.6556,0.283],[0.6755,0.337],[0.6788,0.36],[0.6987,0.301],[0.7086,0.32],[0.7119,0.32],[0.7219,0.241],[0.7384,0.164],[0.7483,0.219],[0.755,0.219],[0.7715,0.266],[0.7815,0.489],[0.798,0.197],[0.8013,0.308],[0.8212,0.211],[0.8311,0.551],[0.8344,0.551],[0.8543,0.337],[0.8576,0.337],[0.8742,0.348],[0.8841,0.377],[0.894,0.636],[0.904,0.696],[0.9139,0.554],[0.9272,0.769],[0.9338,0.269],[0.9536,0.356],[0.957,0.486],[0.9768,0.448],[0.9801,0.448],[0.9967,0.995]]},"shenzhen":{"min_s":300,"max_s":11820,"max_v":0.852,"pts":[[0.0,0.438],[0.0156,0.393],[0.0208,0.404],[0.0365,0.166],[0.0469,0.245],[0.0573,0.299],[0.0729,0.334],[0.0781,0.243],[0.0938,0.301],[0.1042,0.468],[0.1094,0.464],[0.1198,0.442],[0.1302,0.36],[0.151,0.853],[0.1562,1.0],[0.1667,0.774],[0.1771,0.32],[0.1927,0.145],[0.2031,0.223],[0.2083,0.233],[0.2292,0.26],[0.2344,0.235],[0.25,0.481],[0.2552,0.381],[0.2708,0.274],[0.276,0.248],[0.2865,0.161],[0.3021,0.286],[0.3177,0.299],[0.3229,0.623],[0.3333,0.449],[0.349,0.203],[0.3542,0.244],[0.3698,0.07],[0.375,0.202],[0.3958,0.341],[0.401,0.347],[0.4115,0.269],[0.4219,0.187],[0.4375,0.868],[0.4427,0.979],[0.4635,0.69],[0.4688,0.472],[0.4792,0.38],[0.4896,0.367],[0.5,0.25],[0.5156,0.249],[0.526,0.385],[0.5312,0.224],[0.5469,0.102],[0.5573,0.007],[0.5729,0.003],[0.5833,0.193],[0.5885,0.372],[0.6042,0.221],[0.6094,0.28],[0.6302,0.144],[0.6354,0.091],[0.651,0.209],[0.6615,0.241],[0.6667,0.235],[0.6771,0.198],[0.6979,0.157],[0.7031,0.209],[0.7135,0.143],[0.7292,0.16],[0.7344,0.355],[0.7448,0.26],[0.7604,0.11],[0.7656,0.254],[0.7865,0.388],[0.7917,0.388],[0.8073,0.439],[0.8177,0.687],[0.8229,0.701],[0.8333,0.438],[0.8438,0.218],[0.8646,0.377],[0.8698,0.324],[0.8854,0.453],[0.8906,0.403],[0.901,0.25],[0.9167,0.248],[0.9323,0.112],[0.9427,0.315],[0.9531,0.545],[0.9583,0.629],[0.974,0.514],[0.9792,0.665],[1.0,0.865]]},"guangzhou":{"min_s":300,"max_s":14340,"max_v":1.0,"pts":[[0.0,0.063],[0.0171,0.196],[0.0214,0.328],[0.0299,0.211],[0.0427,0.23],[0.0598,0.183],[0.0641,0.201],[0.0769,0.147],[0.0855,0.129],[0.0983,0.07],[0.1154,0.092],[0.1282,0.142],[0.1368,0.254],[0.1496,0.285],[0.1581,0.287],[0.1667,0.274],[0.1752,0.195],[0.188,0.434],[0.2009,0.153],[0.2094,0.053],[0.2265,0.062],[0.2393,0.214],[0.2436,0.222],[0.2607,0.241],[0.2735,0.285],[0.2778,0.277],[0.2863,0.232],[0.3034,0.296],[0.312,0.208],[0.3205,0.161],[0.3333,0.085],[0.3419,0.073],[0.3632,0.202],[0.3718,0.298],[0.3761,0.368],[0.3974,0.31],[0.4017,0.31],[0.4188,0.307],[0.4274,0.452],[0.4316,0.459],[0.4444,0.15],[0.4573,0.073],[0.4701,0.095],[0.4829,0.113],[0.4915,0.119],[0.5043,1.0],[0.5128,0.606],[0.5299,0.159],[0.5342,0.188],[0.5513,0.347],[0.5556,0.489],[0.5684,0.484],[0.5855,0.257],[0.5897,0.257],[0.6026,0.078],[0.6197,0.073],[0.6282,0.077],[0.6325,0.075],[0.6453,0.018],[0.6581,0.039],[0.6709,0.113],[0.6795,0.066],[0.6966,0.047],[0.7094,0.477],[0.7137,0.482],[0.7222,0.377],[0.7393,0.296],[0.7436,0.338],[0.7564,0.18],[0.7735,0.225],[0.7778,0.225],[0.7949,0.277],[0.8034,0.206],[0.8205,0.305],[0.8248,0.498],[0.8333,0.417],[0.8462,0.379],[0.8632,0.503],[0.8675,0.966],[0.8803,0.343],[0.8974,0.36],[0.9017,0.36],[0.9145,0.337],[0.9231,0.324],[0.9359,0.168],[0.9444,0.15],[0.9615,0.645],[0.9701,0.471],[0.9786,0.408],[1.0,0.338]]},"gaodang":{"min_s":120,"max_s":3540,"max_v":0.426,"pts":[[0.0,0.255],[0.0175,0.174],[0.0351,0.174],[0.0526,0.227],[0.0702,0.396],[0.0877,0.099],[0.1053,0.365],[0.1228,0.178],[0.1404,0.089],[0.1579,0.264],[0.1754,0.234],[0.193,0.129],[0.2105,0.152],[0.2281,0.123],[0.2456,0.027],[0.2632,0.194],[0.2807,0.679],[0.2982,0.135],[0.3158,0.196],[0.3333,0.188],[0.3509,0.24],[0.3684,0.295],[0.386,0.215],[0.4035,1.0],[0.4211,0.291],[0.4386,0.056],[0.4561,0.359],[0.4737,0.665],[0.4912,0.246],[0.5088,0.167],[0.5263,0.162],[0.5439,0.163],[0.5614,0.152],[0.5789,0.255],[0.5965,0.303],[0.614,0.112],[0.6316,0.252],[0.6491,0.191],[0.6667,0.189],[0.6842,0.259],[0.7018,0.257],[0.7193,0.369],[0.7368,0.308],[0.7544,0.283],[0.7719,0.237],[0.7895,0.594],[0.807,0.791],[0.8246,0.682],[0.8421,0.288],[0.8596,0.215],[0.8772,0.458],[0.8947,0.906],[0.9123,0.774],[0.9298,0.545],[0.9474,0.652],[0.9649,0.5],[0.9825,0.224],[1.0,0.179]]},"chongqing":{"min_s":300,"max_s":21300,"max_v":1.0,"pts":[[0.0,0.193],[0.0171,0.15],[0.0286,0.186],[0.0314,0.186],[0.0486,0.18],[0.0543,0.18],[0.0686,0.201],[0.0771,0.162],[0.0914,0.15],[0.1,0.135],[0.1114,0.475],[0.1286,0.224],[0.14,0.321],[0.1429,0.332],[0.1629,0.192],[0.1714,0.269],[0.1771,0.269],[0.1943,0.228],[0.2,0.218],[0.2143,0.22],[0.2257,0.349],[0.2314,0.32],[0.2429,0.259],[0.2543,0.199],[0.2657,0.185],[0.2857,0.177],[0.2886,0.177],[0.3057,0.171],[0.3171,0.18],[0.3286,0.204],[0.3343,0.184],[0.3429,0.132],[0.3571,0.123],[0.3657,0.093],[0.3771,0.036],[0.3971,0.076],[0.4086,0.227],[0.4114,0.227],[0.4314,0.327],[0.4343,0.327],[0.4457,0.187],[0.4629,0.025],[0.4714,0.038],[0.4829,0.117],[0.4914,0.2],[0.5,0.179],[0.5143,0.503],[0.5229,0.334],[0.5429,0.232],[0.5543,0.234],[0.5571,0.234],[0.5657,0.215],[0.5771,0.205],[0.5886,0.038],[0.6057,0.053],[0.6114,0.053],[0.6257,0.058],[0.6429,0.356],[0.6457,1.0],[0.6571,0.437],[0.6686,0.172],[0.6771,0.056],[0.6886,0.015],[0.7086,0.004],[0.72,0.07],[0.7286,0.257],[0.7343,0.257],[0.7514,0.586],[0.7571,0.466],[0.7771,0.265],[0.78,0.498],[0.7886,0.412],[0.8,0.248],[0.82,0.193],[0.8314,0.245],[0.8429,0.357],[0.8457,0.357],[0.8571,0.234],[0.8686,0.088],[0.8857,0.294],[0.8886,0.294],[0.9,0.222],[0.9143,0.597],[0.9257,0.931],[0.9343,0.16],[0.9543,0.21],[0.9571,0.232],[0.9686,0.128],[0.9886,0.201],[0.9914,0.201],[1.0,0.175]]},"hongkong":{"min_s":300,"max_s":4740,"max_v":0.875,"pts":[[0.0,0.705],[0.0135,0.686],[0.027,0.695],[0.0405,0.716],[0.0541,0.741],[0.0676,0.692],[0.0811,0.709],[0.0946,0.706],[0.1081,0.661],[0.1216,0.637],[0.1351,0.637],[0.1486,0.626],[0.1622,0.698],[0.1757,0.735],[0.1892,0.743],[0.2027,0.764],[0.2162,0.802],[0.2297,0.768],[0.2432,0.737],[0.2568,0.736],[0.2703,0.777],[0.2838,0.788],[0.2973,0.764],[0.3108,0.795],[0.3243,0.823],[0.3378,0.776],[0.3514,0.786],[0.3649,0.8],[0.3784,0.81],[0.3919,0.831],[0.4054,0.914],[0.4189,0.945],[0.4324,0.954],[0.4459,0.928],[0.4595,1.0],[0.473,0.897],[0.4865,0.848],[0.5,0.829],[0.5135,0.81],[0.527,0.766],[0.5405,0.846],[0.5541,0.868],[0.5676,0.85],[0.5811,0.905],[0.5946,0.824],[0.6081,0.745],[0.6216,0.683],[0.6351,0.754],[0.6486,0.743],[0.6622,0.788],[0.6757,0.815],[0.6892,0.818],[0.7027,0.74],[0.7162,0.824],[0.7297,0.818],[0.7432,0.791],[0.7568,0.761],[0.7703,0.732],[0.7838,0.625],[0.7973,0.633],[0.8108,0.636],[0.8243,0.691],[0.8378,0.763],[0.8514,0.769],[0.8649,0.789],[0.8784,0.802],[0.8919,0.768],[0.9054,0.725],[0.9189,0.735],[0.9324,0.682],[0.9459,0.713],[0.9595,0.761],[0.973,0.671],[0.9865,0.522],[1.0,0.383]]}};
+
+const fmtCN = s => {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  return h > 0 ? `第${h}时${String(m).padStart(2, '0')}分` : `第${m}分`;
+};
+
+const cityOptions = [
+  ['all', '全部 7 城 (21)'],
+  ['shanghai', '上海'],
+  ['hangzhou', '杭州'],
+  ['shenzhen', '深圳'],
+  ['guangzhou', '广州'],
+  ['gaodang', '贵州高荡'],
+  ['chongqing', '重庆'],
+  ['hongkong', '香港']
+];
+
+let activeCity = 'all';
+let activeId = 'guangzhou_12480';
+
+function renderTabs() {
+  document.getElementById('cityTabs').innerHTML = cityOptions.map(([k, lbl]) =>
+    `<button type="button" class="city-tab ${k === activeCity ? 'active' : ''}" data-c="${k}">${lbl}</button>`
+  ).join('');
+  document.querySelectorAll('.city-tab').forEach(btn => {
+    btn.onclick = () => {
+      activeCity = btn.dataset.c;
+      renderTabs();
+      const vis = visibleFrames();
+      if (vis.length && !vis.some(f => f.id === activeId)) activeId = vis[0].id;
+      renderGrid();
+      renderInspector();
+    };
+  });
+}
+
+function visibleFrames() {
+  return activeCity === 'all' ? FRAMES_DATA : FRAMES_DATA.filter(f => f.slug === activeCity);
+}
+
+function waveSVG(slug, sec) {
+  const w = WAVE_DATA[slug];
+  if (!w || !w.pts || !w.pts.length) {
+    return `<div class="insp-wave-lbl"><span>香港站暂未放出 YouTube 原生回放曲线，仅据前 79 分钟实时聊天标注</span></div>`;
+  }
+  const W = 520, H = 46, px = 4, py = 5;
+  const pts = w.pts.map(([fx, fy]) => `${(px + (W - px * 2) * fx).toFixed(1)},${((H - py) - (H - py * 2) * fy).toFixed(1)}`);
+  const fx = Math.min(1, Math.max(0, (sec - w.min_s) / Math.max(1, w.max_s - w.min_s)));
+  let best = w.pts[0], bd = 9;
+  for (const p of w.pts) { const d = Math.abs(p[0] - fx); if (d < bd) { bd = d; best = p; } }
+  const dx = (px + (W - px * 2) * fx).toFixed(1);
+  const dy = ((H - py) - (H - py * 2) * best[1]).toFixed(1);
+  return `<div class="insp-wave-lbl"><span>单场原生回放热度曲线（黄点为当前画面位置）</span><span>${fmtCN(sec)}</span></div>
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="46" preserveAspectRatio="none" style="display:block;background:#111524;border-radius:4px">
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#E32946" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="${dx}" cy="${dy}" r="4.5" fill="#D9FD51" stroke="#111524" stroke-width="1.5"/>
+    </svg>`;
+}
+
+function renderInspector() {
+  const f = FRAMES_DATA.find(x => x.id === activeId) || FRAMES_DATA[0];
+  if (!f) return;
+  document.getElementById('inspImg').src = f.img;
+  document.getElementById('inspImg').alt = `${f.city} ${f.title}`;
+  document.getElementById('inspMeta').textContent = `${f.city} · ${fmtCN(f.sec)} · ${f.src}`;
+  document.getElementById('inspTitle').textContent = f.title;
+  document.getElementById('inspDesc').textContent = f.desc;
+  document.getElementById('inspWave').innerHTML = waveSVG(f.slug, f.sec);
+  document.getElementById('inspQuotes').innerHTML = f.quotes.length
+    ? f.quotes.map(q => `<div class="iq"><b>“${q.en}”</b><span>${q.zh}</span></div>`).join('')
+    : `<div class="iq"><span>该瞬间主要以原生回放热度峰定位，点击下方按钮可直接跳转原片查看完整现场。</span></div>`;
+  const yt = document.getElementById('inspYt');
+  yt.href = f.yt || '#';
+}
+
+function renderGrid() {
+  const vis = visibleFrames();
+  document.getElementById('csGrid').innerHTML = vis.map(f => `
+    <button type="button" class="cs-tile ${f.id === activeId ? 'active' : ''}" data-id="${f.id}">
+      <img src="${f.img}" alt="${f.city} ${f.title}" loading="lazy">
+      <div class="ct-meta">
+        <span class="ct-city">${f.city}</span><span>${fmtCN(f.sec)}</span>
+        <span class="ct-tit">${f.title}</span>
+      </div>
+    </button>`).join('');
+  document.querySelectorAll('.cs-tile').forEach(btn => {
+    btn.onclick = () => {
+      activeId = btn.dataset.id;
+      renderGrid();
+      renderInspector();
+      document.getElementById('inspector').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+  });
+}
+
+renderTabs();
+renderGrid();
+renderInspector();
+</script>
+</body>
+</html>
