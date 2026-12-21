@@ -2,7 +2,8 @@
 
 **IShowSpeed 2026 China Tour: 7-City Livestream Empirical Data Research**
 
-- **在线交互研究页 (Live Interactive Research Page)**: [https://yap-driven.com/ishowspeed-china-2026-research.html](https://yap-driven.com/ishowspeed-china-2026-research.html)
+- **中文交互研究页 (Chinese Live Page)**: [https://yap-driven.com/ishowspeed-china-2026-research.html](https://yap-driven.com/ishowspeed-china-2026-research.html)
+- **English Live Page**: [https://yap-driven.com/ishowspeed-china-2026-research-en.html](https://yap-driven.com/ishowspeed-china-2026-research-en.html)
 - **数据快照截止时间 (Data Snapshot)**: `2026-12-20`
 - **覆盖范围 (Scope)**: 2026 年 12 月 7 日至 18 日 7 场公开 YouTube 直播回放（上海、杭州、深圳、广州、贵州高荡古寨、重庆、香港）
 
