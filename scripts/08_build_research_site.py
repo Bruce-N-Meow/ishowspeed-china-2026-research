@@ -590,8 +590,38 @@ def build_page(lang: str) -> str:
                     "url": "https://github.com/Bruce-N-Meow/ishowspeed-china-2026-research",
                     "license": "https://opensource.org/licenses/MIT",
                 },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Yap-driven", "item": "https://yap-driven.com/"},
+                        {"@type": "ListItem", "position": 2, "name": "IShowSpeed 2026 China Tour Research (EN)", "item": en_url},
+                    ],
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "Why can't you rank all 7 cities by total views right now?",
+                            "acceptedAnswer": {"@type": "Answer", "text": "We took this snapshot on December 20, 2026. Shanghai (Dec 7) and Hangzhou (Dec 8) had nearly two weeks to accumulate views, while Chongqing (Dec 16) and Hong Kong (Dec 18) had only 2 to 5 days. Later streams are still growing."},
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Why do 3 cities use live chat while 4 use comments?",
+                            "acceptedAnswer": {"@type": "Answer", "text": "YouTube kept full live chat replays for Hangzhou (264,201 messages), Guangzhou (153,861), and Gaodang (36,286). Shanghai, Shenzhen, and Chongqing have no chat replay, and Hong Kong only yielded its first 79 minutes (39,532 messages). For those four cities, we counted the top 394 to 400 comments sorted by likes."},
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Why does Hong Kong have no replay heatmap?",
+                            "acceptedAnswer": {"@type": "Answer", "text": "Top comments confirm that 60% to 70% of the Hong Kong VOD went missing shortly after broadcast before returning in full. As of December 21, YouTube still shows no Most Replayed curve for that stream."},
+                        },
+                    ],
+                },
             ],
         }
+        og_locale = "en_US"
+        og_locale_alt = "zh_CN"
+        og_img_alt = "IShowSpeed 2026 China Tour 7-City Livestream Research Cover"
     else:
         html_lang = "zh-CN"
         title = "甲亢哥（IShowSpeed）2026 中国行 7 城直播数据实证研究 | Yap-driven"
@@ -732,8 +762,38 @@ def build_page(lang: str) -> str:
                     "url": "https://github.com/Bruce-N-Meow/ishowspeed-china-2026-research",
                     "license": "https://opensource.org/licenses/MIT",
                 },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Yap-driven", "item": "https://yap-driven.com/"},
+                        {"@type": "ListItem", "position": 2, "name": "甲亢哥 2026 中国行 7 城直播数据实证", "item": zh_url},
+                    ],
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "为什么不能直接拿总播放量给 7 座城市排座次？",
+                            "acceptedAnswer": {"@type": "Answer", "text": "本次抓取快照截至 2026 年 12 月 20 日。最早播出的上海（12/07）和杭州（12/08）已有约两周长尾发酵，而重庆（12/16）和香港（12/18）才播完 2 到 5 天，后两场的总播放还在继续往上涨。"},
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "为什么只有 3 城是直播聊天室，另外 4 城是视频评论区？",
+                            "acceptedAnswer": {"@type": "Answer", "text": "YouTube 仅对杭州（264,201 条）、广州（153,861 条）和贵州高荡（36,286 条）保留了 100% 完整的 Live Chat 回放轨道。上海、深圳、重庆无此轨道，香港只抓到前 79 分钟，因此这 4 城热词取自视频下方按点赞排序的前 394 到 400 条高赞评论。"},
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "为什么香港站没有原生回放热度曲线？",
+                            "acceptedAnswer": {"@type": "Answer", "text": "核查香港站高赞评论区发现，该场播完后回放一度缺了 60% 到 70% 的前半段，随后完整 4.4 小时视频已恢复。截至 12 月 21 日实测，YouTube 仍未放出原生 Most Replayed 曲线。"},
+                        },
+                    ],
+                },
             ],
         }
+        og_locale = "zh_CN"
+        og_locale_alt = "en_US"
+        og_img_alt = "甲亢哥 2026 中国行 7 城直播数据实证研究封面"
 
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}">
@@ -771,10 +831,17 @@ def build_page(lang: str) -> str:
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Yap-driven">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:locale:alternate" content="{og_locale_alt}">
+<meta property="article:published_time" content="2026-12-21T08:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-21T16:55:00+08:00">
 <meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{og_desc}">
 <meta property="og:url" content="{self_url}">
 <meta property="og:image" content="https://yap-driven.com/{ASSETS_SUB}/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_img_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_title}">
 <meta name="twitter:description" content="{og_desc}">
